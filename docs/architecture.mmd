@@ -1,0 +1,32 @@
+flowchart TB
+    U[Employee / internal portal] --> IDP[SSO identity + policy gateway]
+    IDP --> PRE[Deterministic preflight<br/>RBAC · tenant · DLP · rate limits]
+    PRE --> ORCH[Application orchestration service<br/>OpenAI Agents SDK]
+    ORCH --> TRIAGE[Triage agent<br/>structured intent enum]
+    TRIAGE -->|IT support| IT[IT support specialist]
+    TRIAGE -->|HR policy| HR[HR policy specialist]
+    TRIAGE -->|Access / service| ACCESS[Access & service specialist]
+    TRIAGE -->|low confidence / sensitive| HUMAN[Human support queue]
+    IT --> RO[Read-only enterprise tools<br/>KB · CMDB · ticket lookup]
+    HR --> RO
+    ACCESS --> RO
+    IT --> PROPOSE[Typed action proposal]
+    ACCESS --> PROPOSE
+    PROPOSE --> POLICY[Deterministic policy + authorization]
+    POLICY -->|low risk / allowed| EXEC[Scoped action executor]
+    POLICY -->|approval required| APPROVAL[Human approval service]
+    APPROVAL -->|approved exact payload| EXEC
+    APPROVAL -->|rejected / expired| HUMAN
+    EXEC --> SYSTEMS[ITSM · IAM · HRIS adapters]
+    IT --> RESP[Output validation + redaction]
+    HR --> RESP
+    ACCESS --> RESP
+    HUMAN --> RESP
+    RESP --> U
+    ORCH -. traces .-> OBS[Telemetry / SDK tracing]
+    PRE -. audit events .-> AUDIT[Append-only audit ledger]
+    POLICY -. decision events .-> AUDIT
+    APPROVAL -. reviewer events .-> AUDIT
+    EXEC -. action outcome .-> AUDIT
+    STORE[(Encrypted session + run-state store)] <--> ORCH
+    STORE <--> APPROVAL
