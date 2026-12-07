@@ -1,0 +1,63 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Read-only enterprise support tools for AgentCore Gateway.
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Architectures: [arm64]
+    Environment:
+      Variables:
+        CUSTOMER_TABLE: !Ref CustomerTable
+        KNOWLEDGE_TABLE: !Ref KnowledgeTable
+Resources:
+  CustomerTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SupportCustomers
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: customer_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: customer_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+  KnowledgeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SupportKnowledge
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: article_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: article_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+  ToolsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: supportdesk-agentcore-tools
+      CodeUri: ../lambda/
+      Handler: tools.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref CustomerTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref KnowledgeTable
+Outputs:
+  ToolsFunctionArn:
+    Description: Lambda ARN to register as an AgentCore Gateway target
+    Value: !GetAtt ToolsFunction.Arn
+  CustomerTableName:
+    Value: !Ref CustomerTable
+  KnowledgeTableName:
+    Value: !Ref KnowledgeTable
