@@ -1,0 +1,24 @@
+[
+  {
+    "name": "lookup_customer_record",
+    "description": "Look up a support customer record by exact customer ID. Returns approved non-sensitive fields only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {"type": "string", "description": "Exact customer identifier"}
+      },
+      "required": ["customer_id"]
+    }
+  },
+  {
+    "name": "search_support_knowledge",
+    "description": "Search approved internal support knowledge articles for troubleshooting steps and policy guidance.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string", "description": "Short phrase describing the support issue or policy question"}
+      },
+      "required": ["query"]
+    }
+  }
+]
