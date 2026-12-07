@@ -63,7 +63,7 @@ AWS account with permissions for AgentCore Runtime/Gateway/Memory, Bedrock model
    sam deploy --template-file infra/template.yaml --stack-name supportdesk-agent-tools --capabilities CAPABILITY_IAM --resolve-s3 --region us-west-2
    ~~~
 
-   Copy the ToolsFunctionArn output.
+   Copy the ToolsFunctionArn output. Optionally seed safe sample data after installing boto3 locally: `pip install boto3` then `python scripts/seed_demo_data.py` from this folder.
 
 3. In a clean working directory, scaffold an AgentCore Strands project:
 
@@ -111,6 +111,7 @@ Python dependencies are in requirements.txt. Environment variables: AWS_REGION, 
 - schemas/tools.json — Gateway MCP tool schemas.
 - infra/template.yaml — SAM/CloudFormation for Lambda and DynamoDB.
 - docs/ARCHITECTURE.md — design and production hardening notes.
+- scripts/seed_demo_data.py — seeds non-sensitive demo customer and knowledge records.
 - requirements.txt — Python dependency list.
 
 ## Production hardening
