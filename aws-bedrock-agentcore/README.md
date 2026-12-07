@@ -73,7 +73,7 @@ AWS account with permissions for AgentCore Runtime/Gateway/Memory, Bedrock model
    agentcore create --name SupportDeskAgents --template agent-python-strands
    ~~~
 
-   Replace the generated Strands agent entrypoint with this repository's runtime/main.py and use this repository's requirements.txt. Keep generated account-specific AgentCore project configuration local and uncommitted.
+   Copy this repository's runtime/main.py to the generated project at app/agent/main.py. From the generated project root, install the extra runtime packages with: uv add bedrock-agentcore strands-agents mcp mcp-proxy-for-aws boto3. Keep the generated app/agent/pyproject.toml and AgentCore project metadata; do not replace them wholesale. Keep generated account-specific AgentCore project configuration local and uncommitted.
 
 4. In the generated project directory, create the IAM-protected Gateway and target:
 
@@ -81,7 +81,7 @@ AWS account with permissions for AgentCore Runtime/Gateway/Memory, Bedrock model
    agentcore add gateway --name tools --protocol-type MCP --authorizer-type AWS_IAM
    ~~~
 
-   Copy this repository's schemas/tools.json into the generated project as tools.json. Then substitute the Lambda ARN from step 2:
+   Copy this repository's schemas/tools.json into the generated project root as tools.json. Then substitute the Lambda ARN from step 2:
 
    ~~~bash
    agentcore add gateway-target --gateway tools --target-configuration '{"name":"SupportDeskTools","targetType":"lambdaFunctionArn","lambdaFunctionArn":{"lambdaArn":"<TOOLS_FUNCTION_ARN>","toolSchemaFile":"tools.json"}}'
