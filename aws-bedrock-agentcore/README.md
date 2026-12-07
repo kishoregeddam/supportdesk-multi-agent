@@ -118,6 +118,17 @@ Python dependencies are in requirements.txt. Environment variables: AWS_REGION, 
 
 Integrate enterprise OIDC/JWT identity and derive actor identity from verified claims; replace demo tables with authorized enterprise APIs; enforce tenant/record-level authorization; add PII redaction, prompt-injection tests, tool allowlists, KMS/VPC/retention controls, alarms and SLOs. Implement human approval plus an idempotent executor before adding any write tools. The sample knowledge scan is demo-scale; use Bedrock Knowledge Bases or OpenSearch for production retrieval.
 
+
+## Enterprise architecture and governance deliverables
+
+- [Architecture decision record: model, region, IAM, VPC, residency and cost controls](docs/ADR-001-enterprise-deployment.md)
+- [AgentCore Gateway Cedar policy matrix and three policy templates](docs/policies/README.md)
+- [Incident response, investigation and rollback runbook](docs/INCIDENT_RUNBOOK.md)
+- [Evaluation plan, cadence and release pass/fail gates](docs/EVALUATION_PLAN.md)
+- [Detailed architecture and operating model](docs/ARCHITECTURE.md)
+
+The Cedar examples are templates: replace the example role/Gateway identifiers and validate action names against the deployed Gateway schema. The sample runtime currently uses a single Runtime role and caller-supplied actor_id for demonstration; the ADR and policy matrix document the required production identity and role-separation work. Do not treat the sample as production-ready until those gaps and the listed acceptance gates are closed.
+
 ## AWS references
 
 - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-get-started.html
