@@ -1,0 +1,14 @@
+flowchart TD
+ A[Supplier sends invoice] --> B[AP inbox / portal]
+ B --> C[Reviewer downloads and identifies supplier]
+ C --> D[Open ERP and locate PO]
+ D --> E[Open contract and amendments]
+ E --> F[Manually rekey invoice fields]
+ F --> G[Compare supplier, PO, price, quantity, tax and terms]
+ G --> H{Match?}
+ H -->|Yes| I[Enter / code invoice in ERP]
+ H -->|No| J[Email procurement or supplier]
+ J --> K[Wait for clarification / corrected document]
+ K --> G
+ I --> L[Approval workflow]
+ L --> M[Payment scheduling under existing controls]

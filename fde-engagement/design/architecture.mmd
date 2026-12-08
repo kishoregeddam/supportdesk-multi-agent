@@ -1,0 +1,16 @@
+flowchart LR
+ U[Supplier / AP upload] --> Q[Quarantine + malware scan]
+ Q --> S3[(Encrypted document store)]
+ S3 --> OCR[OCR / layout extraction]
+ OCR --> AG[Schema-bound extraction agent]
+ AG --> VAL[Schema + evidence validation]
+ VAL --> MATCH[Deterministic PO / contract matcher]
+ ERP[(ERP / PO / contract APIs)] -->|read-only| MATCH
+ MATCH --> EX[Exception and confidence router]
+ EX --> UI[Reviewer workbench]
+ UI -->|correct / approve / reject| WF[Approval workflow]
+ WF --> AUD[(Audit trail)]
+ WF -.->|existing controlled approval only| ERP
+ OCR --> OBS[Metrics / logs / traces]
+ AG --> OBS
+ MATCH --> OBS
