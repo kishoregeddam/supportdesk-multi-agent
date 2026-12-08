@@ -1,0 +1,15 @@
+services:
+ api:
+  build: .
+  ports: ["8000:8000"]
+  environment:
+   DATABASE_PATH: /var/lib/supportdesk/memory.sqlite3
+   LOG_LEVEL: INFO
+  volumes: ["supportdesk-data:/var/lib/supportdesk"]
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  restart: unless-stopped
+volumes:
+ supportdesk-data:

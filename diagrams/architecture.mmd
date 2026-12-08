@@ -1,0 +1,15 @@
+flowchart TD
+ Client --> Gateway[FastAPI Gateway]
+ Gateway --> Policy[Identity and Input Policy]
+ Policy --> Supervisor
+ Supervisor --> Orders[Order Agent]
+ Supervisor --> Shipping[Shipment Agent]
+ Supervisor --> Refunds[Refund Agent]
+ Orders --> Tools[Typed Tools]
+ Shipping --> Tools
+ Refunds --> Tools
+ Tools --> Backend[(Business Backend)]
+ Gateway <--> Memory[(Session Memory)]
+ Gateway --> Audit[Structured Audit]
+ Refunds --> Approval[Human Approval]
+ Approval --> Tools

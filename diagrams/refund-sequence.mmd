@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant C as Customer
+ participant S as Supervisor
+ participant R as Refund Agent
+ participant T as Tool Layer
+ participant H as Human Reviewer
+ C->>S: Request refund
+ S->>R: Route refund intent
+ R->>T: Create pending request
+ T-->>R: Pending request ID
+ R-->>C: Awaiting human review
+ H->>T: Approve with privileged scope
+ T-->>H: Simulated approval recorded

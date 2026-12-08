@@ -1,20 +1,21 @@
-# SupportDesk Multi-Agent Systems
+# SupportDesk Multi-Agent AI
 
-This public repository contains two related implementations/design submissions.
+A production-oriented customer-support multi-agent platform with a supervisor, three specialist agents, typed tools, session memory, approval-gated refunds, evaluation, observability and Docker deployment.
 
-## AWS Bedrock + AgentCore deployment
+## Projects
+- [Production multi-agent capstone](./agents/README.md)
+- [AWS Bedrock AgentCore deployment](./aws-bedrock-agentcore/README.md)
 
-**[Deployable multi-agent project — Amazon Bedrock, AgentCore Runtime, Gateway, Memory and observability](aws-bedrock-agentcore/README.md)**
+## Repository map
+| Path | Purpose |
+|---|---|
+| agents/ | Supervisor and order, shipment, refund specialists |
+| tools/ | Typed tool facade and synthetic backend |
+| memory/ | SQLite session memory |
+| security/ | Authorization, validation, audit and threat model |
+| eval/ | 24-case benchmark and metrics runner |
+| ops/ | Structured logs and deployment runbook |
+| diagrams/ | Architecture and workflow diagrams |
+| tests/ | Automated tests |
 
-Includes Strands orchestrator and IT/HR/account specialists, Claude Sonnet 4 configuration, IAM-authenticated MCP Gateway, two Lambda-backed enterprise tools, DynamoDB infrastructure, AgentCore Memory, CloudWatch tracing guidance, dependencies and deployment steps.
-
-> AWS resources are not provisioned by this repository. Deploy the project in an AWS account by following the project README.
-
-## OpenAI Agents SDK architecture review
-
-- [Architecture review](docs/ARCHITECTURE_REVIEW.md)
-- [System diagram](docs/architecture.mmd)
-- [Risk register](docs/RISK_REGISTER.md)
-- [Operations runbook](docs/OPERATIONS.md)
-- [Architecture decision records](docs/ADRs.md)
-
+See [quick start](./agents/README.md). Demo data is synthetic; configure real identity, storage, secrets, monitoring and payment controls before production use.
