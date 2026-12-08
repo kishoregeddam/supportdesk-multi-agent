@@ -9,9 +9,9 @@ class Orchestrator:
         self.order=OrderAgent(); self.shipment=ShipmentAgent(); self.refund=RefundAgent()
     def route(self,message):
         t=message.lower()
-        if re.search(r"\\b(refund|return|money back|reimburse|cancel.*order)\\b",t): return "refund"
-        if re.search(r"\\b(track|tracking|delivery|delivered|shipment|where.*package|courier)\\b",t): return "shipment"
-        if re.search(r"\\b(order|purchase|item|product|receipt|status)\\b",t): return "order"
+        if re.search(r"\b(refund|return|money back|reimburse|cancel.*order)\b",t): return "refund"
+        if re.search(r"\b(track|tracking|delivery|delivered|shipment|where.*package|courier)\b",t): return "shipment"
+        if re.search(r"\b(order|purchase|item|product|receipt|status)\b",t): return "order"
         return "general"
     def handle(self,message,customer_id,scopes,context):
         agent=self.route(message); audit("agent.routed",actor=customer_id,agent=agent)
